@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABI BINDING PRINTERS | Thesis Binding, Printing &amp; Bill Books, Muthialpet, Puducherry</title>
+  <meta name="description" content="ABI BINDING PRINTERS: thesis and project binding, spiral, wiro, hard and soft binding, visiting cards, wedding invitations and bill books in Muthialpet, Puducherry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================
+       ABI BINDING PRINTERS: design tokens
+       ========================================================== */
+    :root {
+      --bg: #faf8f5;
+      --bg-alt: #f4efea;
+      --border: #d6c9c5;
+      --primary: #78001b;
+      --primary-dark: #5a0014;
+      --primary-soft: #f1e6e4;
+      --focus: #d9a3ad;
+      --text: #1f1817;
+      --muted: #584846;
+      --muted-2: #7d6b68;
+      --white: #ffffff;
+      --error: #9b1c1c;
+      --warn: #b45309;
+      --radius: 4px;
+      --container: 1280px;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    /* ==========================================================
+       Base
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    ul { margin: 0; padding: 0; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 48px; }
+    .section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .section--alt { background: var(--bg-alt); }
+    .section-head { max-width: 672px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
+    .eyebrow {
+      font-weight: 600; font-size: 12px; line-height: 16px;
+      letter-spacing: .6px; text-transform: uppercase; color: var(--primary);
+    }
+    .h2 {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: 36px; line-height: 42px; letter-spacing: -.25px; color: var(--text);
+    }
+    .lead { font-size: 15px; line-height: 23px; color: var(--muted); }
+    .mono { font-family: var(--font-mono); font-weight: 500; }
+    .placeholder-note { font-style: italic; color: var(--muted-2); }
+
+    /* Icons */
+    .icon {
+      width: 20px; height: 20px; flex: none;
+      fill: none; stroke: currentColor; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .icon--sm { width: 16px; height: 16px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 17px 25px; border-radius: var(--radius);
+      border: 1px solid var(--primary); background: var(--primary); color: var(--white);
+      font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: .1px;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .btn:active { transform: translateY(1px); }
+    .btn--ghost { background: var(--white); color: var(--text); border-color: var(--muted-2); }
+    .btn--ghost:hover { background: var(--bg-alt); border-color: var(--text); color: var(--text); }
+    .btn--sm { padding: 9px 25px; }
+    .btn--block { width: 100%; }
+
+    .link-cta {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: var(--primary); font-weight: 600; font-size: 14px; line-height: 20px;
+      text-decoration: none; letter-spacing: .1px;
+    }
+    .link-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .link-cta:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 2px; }
+
+    /* ==========================================================
+       Header / navigation
+       ========================================================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; flex: none; }
+    .brand:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 4px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: var(--radius);
+      background: var(--primary); color: var(--white);
+      display: grid; place-items: center;
+    }
+    .brand-mark .icon { width: 20px; height: 20px; }
+    .brand-name { display: block; font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: -.4px; }
+    .brand-sub { display: block; font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .6px; color: var(--muted); }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a {
+      font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: .1px;
+      color: var(--muted); text-decoration: none;
+      padding: 4px 0; border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--text); border-bottom-color: var(--primary); outline: none; }
+    .nav-links a[aria-current="true"] { color: var(--text); border-bottom-color: var(--primary); }
+
+    .nav-actions { display: flex; align-items: center; gap: 16px; flex: none; }
+    .phone-link {
+      display: flex; align-items: center; gap: 4px;
+      font-family: var(--font-mono); font-weight: 500; font-size: 14px; line-height: 20px;
+      color: var(--text); text-decoration: none; white-space: nowrap;
+    }
+    .phone-link:hover { color: var(--primary); }
+    .phone-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 2px; }
+    .phone-link .icon { color: var(--primary); }
+
+    .nav-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 40px; height: 40px; background: var(--white);
+      border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; color: var(--text);
+    }
+    .nav-toggle:hover { border-color: var(--muted-2); }
+    .nav-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .nav-toggle .icon-close { display: none; }
+    .nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+    .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+    /* ==========================================================
+       1. Hero
+       ========================================================== */
+    .hero { padding: 72px 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .hero-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px; align-items: center;
+    }
+    .hero-copy {
+      grid-column: 1 / span 7;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .badge {
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 17px; background: var(--bg-alt);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--primary); font-weight: 600; font-size: 12px; line-height: 16px;
+      letter-spacing: .6px; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: 52px; line-height: 58px; letter-spacing: -.5px; color: var(--text);
+    }
+    .hero-body { display: flex; flex-direction: column; gap: 16px; max-width: 761px; }
+    .hero-body .intro { font-size: 17px; line-height: 26px; color: var(--text); }
+    .hero-body .sub { font-size: 15px; line-height: 23px; color: var(--muted); }
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 4px; }
+
+    .hero-visual {
+      grid-column: 8 / span 5;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .slideshow {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 9px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .slide-frame {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+      background: #e8ddd3; border-radius: 2px;
+    }
+    .slide {
+      position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease;
+      display: flex; align-items: center; justify-content: center;
+      background: #e8ddd3;
+    }
+    .slide.is-active { opacity: 1; }
+    .slide img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .slide-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-top: 1px solid var(--border); padding: 5px 4px 4px;
+    }
+    .slide-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .slide-count { font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; color: var(--primary); white-space: nowrap; }
+    .slide-caption { font-size: 13px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slide-controls { display: flex; align-items: center; gap: 4px; flex: none; }
+    .dots { display: flex; align-items: center; gap: 4px; padding-right: 4px; }
+    .dot {
+      width: 8px; height: 8px; padding: 0; border: 0; border-radius: 9999px;
+      background: var(--border); cursor: pointer;
+    }
+    .dot[aria-selected="true"] { background: var(--primary); }
+    .dot:focus-visible, .icon-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .icon-btn {
+      width: 32px; height: 32px; display: grid; place-items: center;
+      background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text); cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--muted-2); }
+    .icon-btn .icon { width: 16px; height: 16px; }
+
+    .cta-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 17px; background: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: var(--radius); text-decoration: none; color: var(--text);
+      transition: border-color .2s ease, background-color .2s ease;
+    }
+    .cta-card:hover { border-color: var(--muted-2); background: #f1e9e2; }
+    .cta-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .cta-card-main { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .cta-card-icon {
+      width: 40px; height: 40px; flex: none; border-radius: var(--radius);
+      background: var(--primary); color: var(--white); display: grid; place-items: center;
+    }
+    .cta-card-title { font-weight: 600; font-size: 16px; line-height: 24px; }
+    .cta-card-sub { font-size: 13px; line-height: 20px; color: var(--muted); }
+    .cta-card .arrow { color: var(--primary); }
+
+    .trust-bar {
+      grid-column: 1 / -1;
+      margin-top: 48px; padding-top: 25px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+    }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; line-height: 24px; }
+    .trust-item .icon { color: var(--primary); }
+
+    /* ==========================================================
+       2. Services & products catalog
+       ========================================================== */
+    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .service {
+      display: flex; flex-direction: column; gap: 24px;
+      padding: 25px; background: var(--white);
+      border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .service-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .service-title { font-weight: 600; font-size: 20px; line-height: 28px; }
+    .service-num { font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .2px; color: var(--primary); }
+    .service-desc { margin-top: 8px; font-size: 15px; line-height: 23px; color: var(--muted); }
+    .service-foot { margin-top: auto; padding-top: 19px; border-top: 1px solid var(--border); }
+    .service--featured .service-title { color: var(--primary); }
+
+    .catalog-callout {
+      margin-top: 16px; padding: 25px; background: var(--white);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .catalog-callout p { font-size: 15px; line-height: 23px; }
+
+    /* ==========================================================
+       3. File upload & quote request form
+       ========================================================== */
+    .order-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px; align-items: start;
+    }
+    .order-form { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 24px; }
+    .order-aside { grid-column: 9 / span 4; position: sticky; top: 104px; }
+
+    .fieldset {
+      margin: 0; min-width: 0; padding: 25px;
+      display: flex; flex-direction: column; gap: 16px;
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .fieldset-head {
+      display: flex; align-items: baseline; gap: 8px;
+      padding-bottom: 9px; border-bottom: 1px solid var(--border);
+    }
+    .fieldset-num { font-family: var(--font-mono); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--primary); }
+    .fieldset-title { font-weight: 600; font-size: 20px; line-height: 28px; }
+
+    /* PDF dropzone */
+    .dropzone {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; padding: 33px; text-align: center;
+      background: var(--bg-alt); border: 1px dashed var(--muted-2); border-radius: var(--radius);
+      cursor: pointer; transition: border-color .2s ease, background-color .2s ease;
+    }
+    .dropzone:hover,
+    .dropzone.is-dragover { border-color: var(--primary); background: var(--primary-soft); }
+    .dropzone:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .dropzone input[type="file"] {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer;
+    }
+    .dropzone-icon .icon { width: 36px; height: 36px; color: var(--primary); }
+    .dropzone-title { font-weight: 600; font-size: 16px; line-height: 24px; }
+    .dropzone-title span { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+    .dropzone-hint { font-size: 13px; line-height: 20px; color: var(--muted); }
+
+    .file-info {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .file-info.is-visible { display: flex; }
+    .file-info-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .file-info-main .icon { color: var(--primary); }
+    .file-name { font-weight: 600; font-size: 14px; line-height: 20px; word-break: break-word; }
+    .file-meta { font-size: 12px; line-height: 16px; color: var(--muted); }
+    .text-btn {
+      background: none; border: 0; padding: 4px 6px; cursor: pointer;
+      color: var(--primary); font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px;
+      border-radius: 2px; white-space: nowrap;
+    }
+    .text-btn:hover { color: var(--primary-dark); }
+    .text-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    .note {
+      display: flex; align-items: flex-start; gap: 4px;
+      font-size: 13px; line-height: 20px; color: var(--muted);
+    }
+    .note .icon { width: 16px; height: 16px; color: var(--warn); margin-top: 2px; }
+
+    .error-text {
+      display: none; font-size: 13px; line-height: 20px; color: var(--error);
+    }
+    .error-text.is-visible { display: block; }
+
+    /* Choice chips (radio groups) */
+    .pref-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 24px;
+    }
+    .pref-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .pref-group.span-2 { grid-column: 1 / -1; }
+    .pref-label { font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .4px; color: var(--text); }
+    .choices { display: flex; gap: 8px; }
+    .choice { position: relative; flex: 1 1 0; min-width: 0; cursor: pointer; }
+    .choice input {
+      position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none;
+    }
+    .choice span {
+      display: flex; align-items: center; justify-content: center;
+      padding: 9px 12px; min-height: 40px;
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: .1px;
+      color: var(--text); text-align: center; white-space: nowrap;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .choice:hover span { border-color: var(--muted-2); }
+    .choice input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--white); }
+    .choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    /* Text inputs */
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-width: 0; }
+    .field-label { font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .4px; color: var(--text); }
+    .field-label .optional { font-weight: 500; color: var(--muted-2); }
+    .input-wrap { position: relative; }
+    .input-wrap > .icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--muted-2); pointer-events: none;
+    }
+    .text-input {
+      width: 100%; padding: 11px 17px;
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      font-size: 15px; line-height: 20px; color: var(--text);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .input-wrap .text-input { padding-left: 41px; }
+    .text-input::placeholder { color: var(--muted-2); opacity: 1; }
+    .text-input:hover { border-color: var(--muted-2); }
+    .text-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(120, 0, 27, .15); }
+    .text-input.is-invalid { border-color: var(--error); }
+    .text-input.is-invalid:focus { box-shadow: 0 0 0 3px rgba(155, 28, 28, .15); }
+    .text-input.copies { font-family: var(--font-mono); font-weight: 500; max-width: 100%; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .privacy-note { display: flex; align-items: flex-start; gap: 4px; font-size: 13px; line-height: 20px; color: var(--muted); }
+    .privacy-note .icon { width: 16px; height: 16px; color: var(--primary); margin-top: 2px; }
+
+    /* Order summary aside */
+    .summary {
+      display: flex; flex-direction: column; gap: 24px; padding: 25px;
+      background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .summary-head { display: flex; flex-direction: column; gap: 4px; padding-bottom: 17px; border-bottom: 1px solid var(--border); }
+    .summary-title { font-weight: 600; font-size: 20px; line-height: 28px; }
+    .summary-sub { font-size: 13px; line-height: 20px; color: var(--muted); }
+    .summary-list { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+    .summary-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .summary-row dt { font-size: 13px; line-height: 20px; color: var(--muted); flex: none; }
+    .summary-row dd { margin: 0; font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .4px; text-align: right; word-break: break-word; }
+    .summary-row dd.mono { font-family: var(--font-mono); font-size: 14px; line-height: 20px; letter-spacing: 0; }
+    .summary-total {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      padding-top: 17px; border-top: 1px solid var(--border);
+    }
+    .summary-total strong { font-weight: 600; font-size: 16px; line-height: 24px; }
+    .summary-total .quote { font-family: var(--font-mono); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--primary); text-align: right; }
+    .summary .btn { width: 100%; }
+
+    .form-status {
+      display: none; padding: 12px 16px;
+      background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: var(--radius); font-size: 14px; line-height: 20px;
+    }
+    .form-status.is-visible { display: block; }
+
+    /* ==========================================================
+       4. How it works
+       ========================================================== */
+    .steps {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;
+      padding-top: 16px;
+    }
+    .step {
+      display: flex; flex-direction: column; gap: 8px; padding: 25px;
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .step-num { font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .2px; color: var(--primary); }
+    .step-title { font-weight: 600; font-size: 16px; line-height: 24px; }
+    .step-desc { font-size: 13px; line-height: 20px; color: var(--muted); }
+    .cta-bar {
+      margin-top: 32px; padding: 25px; background: var(--white);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .cta-bar-title { font-weight: 600; font-size: 20px; line-height: 28px; }
+
+    /* ==========================================================
+       5. Reviews & feedback (placeholder content, see report)
+       ========================================================== */
+    .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .review {
+      display: flex; flex-direction: column; gap: 16px; padding: 25px;
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .review blockquote { margin: 0; font-size: 15px; line-height: 23px; color: var(--text); }
+    .review-author { font-size: 13px; line-height: 20px; color: var(--muted); font-weight: 600; margin-top: auto; }
+    .review-author span { display: block; font-weight: 500; color: var(--muted-2); }
+
+    /* ==========================================================
+       6. FAQ
+       ========================================================== */
+    .faq-list { display: flex; flex-direction: column; gap: 8px; max-width: 880px; }
+    .faq-item {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .faq-item summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 17px 25px; cursor: pointer; list-style: none;
+      font-weight: 600; font-size: 16px; line-height: 24px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: var(--radius); }
+    .faq-item summary:hover { color: var(--primary); }
+    .faq-icon { color: var(--primary); transition: transform .2s ease; }
+    .faq-item[open] .faq-icon { transform: rotate(45deg); }
+    .faq-item p { padding: 0 25px 20px; font-size: 15px; line-height: 23px; color: var(--muted); }
+
+    /* ==========================================================
+       7. Footer
+       ========================================================== */
+    .site-footer { background: var(--text); color: var(--bg-alt); padding: 56px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+    .footer-brand { display: flex; flex-direction: column; gap: 12px; }
+    .footer-brand .brand-name { color: var(--white); }
+    .footer-brand .brand-sub { color: #cbbfb9; }
+    .footer-text { font-size: 14px; line-height: 22px; color: #cbbfb9; max-width: 380px; }
+    .footer-title { font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .6px; text-transform: uppercase; color: #cbbfb9; margin-bottom: 12px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a, .footer-contact a {
+      font-size: 14px; line-height: 20px; color: var(--bg-alt); text-decoration: none;
+    }
+    .footer-links a:hover, .footer-contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .footer-links a:focus-visible, .footer-contact a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+    .footer-contact { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px; color: #cbbfb9; }
+    .footer-contact .mono { color: var(--white); }
+    .footer-bottom {
+      margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(250, 248, 245, .15);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      font-size: 13px; line-height: 20px; color: #cbbfb9;
+    }
+    .footer-bottom a { color: var(--bg-alt); }
+    .footer-bottom a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    /* ==========================================================
+       Responsive
+       ========================================================== */
+    @media (max-width: 1180px) {
+      .phone-link { display: none; }
+      .nav-links { gap: 18px; }
+    }
+
+    @media (max-width: 1024px) {
+      .container { padding: 0 32px; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        display: none; padding: 8px 32px 16px;
+        background: var(--bg); border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(31, 24, 23, .08);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a {
+        display: block; padding: 14px 0; border-bottom: 1px solid var(--border);
+      }
+      .nav-links a[aria-current="true"] { border-bottom-color: var(--border); color: var(--primary); }
+      .hero-copy { grid-column: 1 / -1; }
+      .hero-visual { grid-column: 1 / -1; max-width: 640px; }
+      .hero h1 { font-size: 44px; line-height: 50px; }
+      .order-form { grid-column: 1 / -1; }
+      .order-aside { grid-column: 1 / -1; position: static; }
+      .trust-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .section, .hero { padding: 48px 0; }
+      .h2 { font-size: 28px; line-height: 34px; }
+      .hero h1 { font-size: 36px; line-height: 42px; }
+      .hero-body .intro { font-size: 16px; line-height: 24px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .pref-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .choices { flex-wrap: wrap; }
+      .choice { flex: 1 1 calc(50% - 8px); }
+      .catalog-callout { flex-direction: column; align-items: flex-start; }
+      .cta-bar { flex-direction: column; align-items: flex-start; }
+      .review-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .slide-caption { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-inner { height: 72px; }
+      .nav-links { top: 100%; padding: 8px 20px 16px; }
+      .brand-name { font-size: 15px; }
+      .hero h1 { font-size: 32px; line-height: 38px; }
+      .hero-ctas .btn { width: 100%; }
+      .steps { grid-template-columns: 1fr; }
+      .trust-bar { grid-template-columns: 1fr; }
+      .fieldset { padding: 20px; }
+      .summary { padding: 20px; }
+      .dropzone { padding: 24px 16px; }
+      .choice { flex: 1 1 100%; }
+      .faq-item summary { padding: 14px 18px; font-size: 15px; }
+      .faq-item p { padding: 0 18px 16px; }
+      .footer-bottom { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================
+       Header / top navigation
+       ======================================================== -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="ABI BINDING PRINTERS home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">ABI BINDING PRINTERS</span>
+          <span class="brand-sub">Muthialpet, Puducherry</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#top" aria-current="true">Home</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#order">Online Printing</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="phone-link" href="tel:09894141713">
+          <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          098941 41713
+        </a>
+        <a class="btn btn--sm" href="#order">Upload Your PDF</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg class="icon icon-open" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======================================================
+         1. Hero Section
+         ====================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+
+          <div class="hero-copy">
+            <span class="badge">
+              <svg class="icon icon--sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              Pondicherry No:1 Printer Shop
+            </span>
+            <h1 id="hero-title">Every Page Matters. Every Print Deserves Quality.</h1>
+            <div class="hero-body">
+              <p class="intro">From everyday printing to professionally bound academic theses, we take care of your printing needs with attention to detail and quality workmanship.</p>
+              <p class="sub">Get your documents printed and bound without the hassle of visiting the shop just to place an order.</p>
+            </div>
+            <div class="hero-ctas">
+              <a class="btn" href="#order">
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 14.5l3-3 3 3"/></svg>
+                Upload Your PDF
+              </a>
+              <a class="btn btn--ghost" href="#services">Explore Our Services</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="slideshow" data-slideshow aria-roledescription="carousel" aria-label="Printing and binding samples">
+              <div class="slide-frame" aria-live="off">
+                <div class="slide" data-caption="Custom Restaurant Menu Printing" aria-hidden="true">
+                  <img src="img/Screenshot%202026-12-29%20195707.png" alt="Stack of custom restaurant menu booklets" loading="lazy">
+                </div>
+                <div class="slide" data-caption="Academic Project File Binding" aria-hidden="true">
+                  <img src="img/Screenshot%202026-12-29%20195720.png" alt="Academic project file with binding and printed cover" loading="lazy">
+                </div>
+                <div class="slide" data-caption="Hardcover Thesis Binding" aria-hidden="true">
+                  <img src="img/Screenshot%202026-12-29%20195752.png" alt="Stack of hardcover thesis and university books" loading="lazy">
+                </div>
+                <div class="slide" data-caption="Book and Document Printing" aria-hidden="true">
+                  <img src="img/Screenshot%202026-12-29%20195820.png" alt="Stack of printed blue and white books" loading="lazy">
+                </div>
+                <div class="slide" data-caption="Custom Cover Printing" aria-hidden="true">
+                  <img src="img/Screenshot%202026-12-29%20195829.png" alt="Stack of custom printed documents and covers" loading="lazy">
+                </div>
+              </div>
+              <div class="slide-bar">
+                <div class="slide-meta">
+                  <span class="slide-count" data-slide-count>01 / 06</span>
+                  <span class="slide-caption" data-slide-caption>Custom Restaurant Menu Printing</span>
+                </div>
+                <div class="slide-controls">
+                  <div class="dots" role="tablist" aria-label="Choose slide">
+                    <button class="dot" type="button" role="tab" aria-label="Show slide 1" aria-selected="true" tabindex="0"></button>
+                    <button class="dot" type="button" role="tab" aria-label="Show slide 2" aria-selected="false" tabindex="-1"></button>
+                    <button class="dot" type="button" role="tab" aria-label="Show slide 3" aria-selected="false" tabindex="-1"></button>
+                    <button class="dot" type="button" role="tab" aria-label="Show slide 4" aria-selected="false" tabindex="-1"></button>
+                    <button class="dot" type="button" role="tab" aria-label="Show slide 5" aria-selected="false" tabindex="-1"></button>
+                    <button class="dot" type="button" role="tab" aria-label="Show slide 6" aria-selected="false" tabindex="-1"></button>
+                  </div>
+                  <button class="icon-btn" type="button" data-prev aria-label="Previous slide">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <button class="icon-btn" type="button" data-next aria-label="Next slide">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <a class="cta-card" href="#order">
+              <span class="cta-card-main">
+                <span class="cta-card-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 11h10M7 15h6"/></svg>
+                </span>
+                <span>
+                  <span class="cta-card-title" style="display:block">Ready to print your PDF?</span>
+                  <span class="cta-card-sub" style="display:block">Select paper, binding &amp; copies online</span>
+                </span>
+              </span>
+              <svg class="icon arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+
+          <div class="trust-bar" role="list">
+            <div class="trust-item" role="listitem">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+              Quality Printing
+            </div>
+            <div class="trust-item" role="listitem">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v0M18 14.5v0"/></svg>
+              Affordable Pricing
+            </div>
+            <div class="trust-item" role="listitem">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+              Professional Binding
+            </div>
+            <div class="trust-item" role="listitem">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.9-8.9A6 6 0 0 1 18 9a4 4 0 0 1 1 7.9"/><path d="M12 12v9M8.5 15.5 12 12l3.5 3.5"/></svg>
+              Easy Online Ordering
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         2. Services & Products Catalog
+         ====================================================== -->
+    <section class="section section--alt" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">What we offer</p>
+          <h2 class="h2" id="services-title">Everything You Need, Printed with Care.</h2>
+          <p class="lead">Whether it's an important academic document, a business requirement or a special occasion, we've got your printing and binding needs covered.</p>
+        </header>
+
+        <div class="service-grid">
+          <article class="service service--featured">
+            <div>
+              <div class="service-head">
+                <h3 class="service-title">Thesis &amp; Project Binding</h3>
+                <span class="service-num">01</span>
+              </div>
+              <p class="service-desc">Give your academic work a professional finish. We specialise in thesis and project binding, helping students prepare their important academic documents with care.</p>
+            </div>
+            <div class="service-foot">
+              <a class="link-cta" href="#order">Enquire Now
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="service">
+            <div>
+              <div class="service-head">
+                <h3 class="service-title">Spiral Binding</h3>
+                <span class="service-num">02</span>
+              </div>
+              <p class="service-desc">A practical and convenient way to organise reports, notes, presentations and everyday documents.</p>
+            </div>
+            <div class="service-foot">
+              <a class="link-cta" href="#order" data-prefill-binding="Spiral">Enquire Now
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="service">
+            <div>
+              <div class="service-head">
+                <h3 class="service-title">Wiro Binding</h3>
+                <span class="service-num">03</span>
+              </div>
+              <p class="service-desc">A neat and durable binding option for notebooks, reports, calendars and other printed materials.</p>
+            </div>
+            <div class="service-foot">
+              <a class="link-cta" href="#order" data-prefill-binding="Wiro">Enquire Now
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="service">
+            <div>
+              <div class="service-head">
+                <h3 class="service-title">Hard Binding</h3>
+                <span class="service-num">04</span>
+              </div>
+              <p class="service-desc">A professional and sturdy finish for theses, dissertations, academic projects and important documents.</p>
+            </div>
+            <div class="service-foot">
+              <a class="link-cta" href="#order" data-prefill-binding="Hard">Enquire Now
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="service">
+            <div>
+              <div class="service-head">
+                <h3 class="service-title">Soft Binding</h3>
+                <span class="service-num">05</span>
+              </div>
+              <p class="service-desc">A clean and lightweight binding option for reports, assignments, booklets and other documents.</p>
+            </div>
+            <div class="service-foot">
+              <a class="link-cta" href="#order" data-prefill-binding="Soft">Enquire Now
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="service">
+            <div>
+              <div class="service-head">
+                <h3 class="service-title">Visiting Card Printing</h3>
+                <span class="service-num">06</span>
+              </div>
+              <p class="service-desc">Make a lasting first impression with professionally printed visiting cards for your business and personal needs.</p>
+            </div>
+            <div class="service-foot">
+              <a class="link-cta" href="#order">Get a Quote
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="service">
+            <div>
+              <div class="service-head">
+                <h3 class="service-title">Wedding &amp; Invitation Cards</h3>
+                <span class="service-num">07</span>
+              </div>
+              <p class="service-desc">Celebrate special occasions with beautifully printed invitations designed to make every moment memorable.</p>
+            </div>
+            <div class="service-foot">
+              <a class="link-cta" href="#order">Get a Quote
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="service">
+            <div>
+              <div class="service-head">
+                <h3 class="service-title">Bill Book Printing</h3>
+                <span class="service-num">08</span>
+              </div>
+              <p class="service-desc">Custom bill books for businesses, shops and professionals. Get your everyday business documentation printed to suit your requirements.</p>
+            </div>
+            <div class="service-foot">
+              <a class="link-cta" href="#order">Get a Quote
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="catalog-callout">
+          <p>Looking for something specific? Tell us what you need, and we'll help you find the right printing solution.</p>
+          <a class="btn btn--ghost btn--sm" href="#contact">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         3. File Upload & Quote Request Form
+         ====================================================== -->
+    <section class="section" id="order" aria-labelledby="order-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Start your print order</p>
+          <h2 class="h2" id="order-title">Your Documents. Our Printing. Made Simple.</h2>
+          <p class="lead">No need to visit the shop just to submit your documents. Upload your PDF, choose your printing preferences and send us your order details. We'll take care of the rest.</p>
+        </header>
+
+        <form class="order-grid" id="order-form" novalidate>
+          <div class="order-form">
+
+            <!-- 01. Upload -->
+            <fieldset class="fieldset" aria-labelledby="legend-upload">
+              <div class="fieldset-head">
+                <span class="fieldset-num">01.</span>
+                <h3 class="fieldset-title" id="legend-upload">Upload Your Document</h3>
+              </div>
+
+              <div class="dropzone" id="dropzone">
+                <input type="file" id="pdf-input" name="pdf" accept="application/pdf,.pdf" aria-describedby="pdf-hint pdf-error" aria-label="Upload PDF file">
+                <span class="dropzone-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 14.5l3-3 3 3"/></svg>
+                </span>
+                <p class="dropzone-title">Upload your PDF file. <span>Browse files</span> or drop it here.</p>
+                <p class="dropzone-hint" id="pdf-hint">Supported format: PDF. Maximum file size: [To be confirmed].</p>
+              </div>
+
+              <div class="file-info" id="file-info" aria-live="polite">
+                <div class="file-info-main">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  <div>
+                    <p class="file-name" id="file-name"></p>
+                    <p class="file-meta" id="file-meta"></p>
+                  </div>
+                </div>
+                <button class="text-btn" type="button" id="file-remove">Remove</button>
+              </div>
+              <p class="error-text" id="pdf-error" role="alert"></p>
+
+              <p class="note">
+                <svg class="icon icon--sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                Make sure your document is final and ready for printing before uploading.
+              </p>
+            </fieldset>
+
+            <!-- 02. Printing preferences -->
+            <fieldset class="fieldset" aria-labelledby="legend-prefs">
+              <div class="fieldset-head">
+                <span class="fieldset-num">02.</span>
+                <h3 class="fieldset-title" id="legend-prefs">Select Printing Preferences</h3>
+              </div>
+
+              <div class="pref-grid">
+                <div class="pref-group" role="radiogroup" aria-labelledby="lbl-print">
+                  <span class="pref-label" id="lbl-print">Print Type</span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="printType" value="Black &amp; White" checked><span>Black &amp; White</span></label>
+                    <label class="choice"><input type="radio" name="printType" value="Colour"><span>Colour</span></label>
+                  </div>
+                </div>
+
+                <div class="pref-group" role="radiogroup" aria-labelledby="lbl-sides">
+                  <span class="pref-label" id="lbl-sides">Printing Sides</span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="sides" value="Single-sided" checked><span>Single-sided</span></label>
+                    <label class="choice"><input type="radio" name="sides" value="Double-sided"><span>Double-sided</span></label>
+                  </div>
+                </div>
+
+                <div class="pref-group" role="radiogroup" aria-labelledby="lbl-paper">
+                  <span class="pref-label" id="lbl-paper">Paper Size</span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="paper" value="A4" checked><span>A4</span></label>
+                    <label class="choice"><input type="radio" name="paper" value="A3"><span>A3</span></label>
+                    <label class="choice"><input type="radio" name="paper" value="Other"><span>Other</span></label>
+                  </div>
+                </div>
+
+                <div class="pref-group">
+                  <label class="pref-label" for="copies">Number of Copies</label>
+                  <input class="text-input copies" type="number" id="copies" name="copies" min="1" max="999" step="1" value="1" inputmode="numeric" aria-describedby="copies-error">
+                  <p class="error-text" id="copies-error">Enter at least 1 copy.</p>
+                </div>
+
+                <div class="pref-group span-2" role="radiogroup" aria-labelledby="lbl-binding">
+                  <span class="pref-label" id="lbl-binding">Binding</span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="binding" value="None" checked><span>None</span></label>
+                    <label class="choice"><input type="radio" name="binding" value="Spiral"><span>Spiral</span></label>
+                    <label class="choice"><input type="radio" name="binding" value="Wiro"><span>Wiro</span></label>
+                    <label class="choice"><input type="radio" name="binding" value="Soft"><span>Soft</span></label>
+                    <label class="choice"><input type="radio" name="binding" value="Hard"><span>Hard</span></label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 03. Contact details -->
+            <fieldset class="fieldset" aria-labelledby="legend-contact">
+              <div class="fieldset-head">
+                <span class="fieldset-num">03.</span>
+                <h3 class="fieldset-title" id="legend-contact">Your Contact Details</h3>
+              </div>
+
+              <div class="contact-grid">
+                <div class="field">
+                  <label class="field-label" for="name">Full Name</label>
+                  <input class="text-input" type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required aria-describedby="name-error">
+                  <p class="error-text" id="name-error">Please enter your name.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="phone">Mobile Number</label>
+                  <input class="text-input" type="tel" id="phone" name="phone" placeholder="Enter your mobile number" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error">
+                  <p class="error-text" id="phone-error">Enter a valid 10-digit mobile number.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="email">Email Address</label>
+                  <div class="input-wrap">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                    <input class="text-input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="email-error">
+                  </div>
+                  <p class="error-text" id="email-error">Enter a valid email address.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 04. Additional requirements is intentionally removed (not in the requested field list) -->
+
+          </div>
+
+          <aside class="order-aside" aria-labelledby="summary-title">
+            <div class="summary">
+              <div class="summary-head">
+                <h3 class="summary-title" id="summary-title">Order summary</h3>
+                <p class="summary-sub">Your selected printing options and estimated charges will be displayed here.</p>
+              </div>
+
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Document</dt><dd id="sum-doc">No PDF selected</dd></div>
+                <div class="summary-row"><dt>Print Type</dt><dd id="sum-print">Black &amp; White</dd></div>
+                <div class="summary-row"><dt>Sides</dt><dd id="sum-sides">Single-sided</dd></div>
+                <div class="summary-row"><dt>Paper Size</dt><dd id="sum-paper">A4</dd></div>
+                <div class="summary-row"><dt>Copies</dt><dd class="mono" id="sum-copies">1</dd></div>
+                <div class="summary-row"><dt>Binding</dt><dd id="sum-binding">None</dd></div>
+              </dl>
+
+              <div class="summary-total">
+                <strong>Estimated Binding &amp; Setup</strong>
+                <span class="quote">Quote on review</span>
+              </div>
+
+              <div class="form-status" id="form-status" role="status" tabindex="-1"></div>
+
+              <button class="btn btn--block" type="submit">Submit Print Order</button>
+
+              <p class="privacy-note">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                Your uploaded documents are used only to process your printing order and are handled securely.
+              </p>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         4. How It Works
+         ====================================================== -->
+    <section class="section section--alt" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Simple process</p>
+          <h2 class="h2" id="how-title">From PDF to Print in Just a Few Steps.</h2>
+          <p class="lead">We've made ordering prints easier so you can spend less time worrying about printing and more time focusing on what matters.</p>
+        </header>
+
+        <ol class="steps" style="list-style:none">
+          <li class="step">
+            <span class="step-num">Step 01</span>
+            <h3 class="step-title">Upload Your File</h3>
+            <p class="step-desc">Select and upload your PDF document directly through our website.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">Step 02</span>
+            <h3 class="step-title">Choose Your Preferences</h3>
+            <p class="step-desc">Select your printing type, paper size, number of copies and binding requirements.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">Step 03</span>
+            <h3 class="step-title">Review Your Quote</h3>
+            <p class="step-desc">Check your order details and estimated price. Our team will confirm any additional requirements before processing.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">Step 04</span>
+            <h3 class="step-title">Confirm Your Order</h3>
+            <p class="step-desc">Our team confirms your final price and details with you before printing begins.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">Step 05</span>
+            <h3 class="step-title">Get Your Prints</h3>
+            <p class="step-desc">We'll prepare your order and notify you when it's ready for collection at our shop.</p>
+          </li>
+        </ol>
+
+        <div class="cta-bar">
+          <h3 class="cta-bar-title">Ready to get started?</h3>
+          <a class="btn" href="#order">
+            <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 14.5l3-3 3 3"/></svg>
+            Upload Your PDF Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         5. Reviews & Feedback
+         NOTE: placeholder content. The Figma reviews frame could not
+         be fetched (Figma Starter-plan limit). Replace with real
+         customer feedback before publishing.
+         ====================================================== -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Reviews &amp; feedback</p>
+          <h2 class="h2" id="reviews-title">What Our Customers Say</h2>
+          <p class="lead placeholder-note">Placeholder: replace with verified customer reviews.</p>
+        </header>
+
+        <div class="review-grid">
+          <figure class="review" style="margin:0">
+            <blockquote>&ldquo;[Customer review text to be added]&rdquo;</blockquote>
+            <figcaption class="review-author">[Customer name]<span>[Thesis binding, Puducherry]</span></figcaption>
+          </figure>
+          <figure class="review" style="margin:0">
+            <blockquote>&ldquo;[Customer review text to be added]&rdquo;</blockquote>
+            <figcaption class="review-author">[Customer name]<span>[Visiting cards]</span></figcaption>
+          </figure>
+          <figure class="review" style="margin:0">
+            <blockquote>&ldquo;[Customer review text to be added]&rdquo;</blockquote>
+            <figcaption class="review-author">[Customer name]<span>[Bill books]</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         6. Frequently Asked Questions
+         NOTE: answers below are drafted from the Figma copy where
+         possible. Confirm turnaround and pricing details.
+         ====================================================== -->
+    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="h2" id="faq-title">Frequently Asked Questions</h2>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What file format do you accept?
+              <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p>We accept PDF documents. Make sure your file is final and ready for printing before you upload it.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which binding should I choose for my thesis?
+              <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p>Thesis and project binding is our speciality. Hard binding gives a professional, sturdy finish for theses and dissertations. Tell us your requirements in the form and we will advise you.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to visit the shop to place an order?
+              <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p>No. Upload your PDF, choose your printing preferences and send your details online. We will prepare your order and notify you when it is ready for collection.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I get a price?
+              <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p>The order summary shows your selections with the estimated binding and setup marked as "Quote on review". Our team confirms the final price before printing begins.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you print visiting cards and wedding invitations?
+              <svg class="icon faq-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p>Yes. We print visiting cards, wedding and invitation cards, and custom bill books for businesses and professionals.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       7. Footer
+       NOTE: colours and link set are inferred. Figma footer frame
+       could not be fetched; verify against the design.
+       ======================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="ABI BINDING PRINTERS, back to top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+            </span>
+            <span>
+              <span class="brand-name">ABI BINDING PRINTERS</span>
+              <span class="brand-sub">Muthialpet, Puducherry</span>
+            </span>
+          </a>
+          <p class="footer-text">Thesis and project binding, spiral, wiro, hard and soft binding, visiting cards, wedding invitations and bill books.</p>
+        </div>
+
+        <nav aria-labelledby="footer-nav-title">
+          <h3 class="footer-title" id="footer-nav-title">Quick links</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#order">Online Printing</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact-wrap">
+          <h3 class="footer-title">Contact</h3>
+          <div class="footer-contact">
+            <a href="tel:09894141713"><span class="mono">098941 41713</span></a>
+            <span>Muthialpet, Puducherry</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> ABI BINDING PRINTERS. All rights reserved.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       JavaScript (frontend only, no backend or payment)
+       ======================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Mobile navigation ---------- */
+      var navToggle = document.querySelector('.nav-toggle');
+      var navLinks = document.getElementById('primary-nav');
+
+      function setNav(open) {
+        navLinks.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+      }
+
+      navToggle.addEventListener('click', function () {
+        setNav(!navLinks.classList.contains('is-open'));
+      });
+
+      navLinks.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') setNav(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navLinks.classList.contains('is-open')) {
+          setNav(false);
+          navToggle.focus();
+        }
+      });
+
+      /* ---------- Highlight current section in navigation ---------- */
+      if ('IntersectionObserver' in window) {
+        var anchors = Array.prototype.slice.call(navLinks.querySelectorAll('a[href^="#"]'));
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            anchors.forEach(function (a) {
+              a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + entry.target.id));
+            });
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+
+        document.querySelectorAll('main section[id]').forEach(function (s) { observer.observe(s); });
+      }
+
+      /* ---------- Hero slideshow ---------- */
+      var slideshow = document.querySelector('[data-slideshow]');
+      var slides = slideshow.querySelectorAll('.slide');
+      var dots = slideshow.querySelectorAll('.dot');
+      var countEl = slideshow.querySelector('[data-slide-count]');
+      var captionEl = slideshow.querySelector('[data-slide-caption]');
+      var index = 0;
+      var timer = null;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+      function showSlide(i) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach(function (s, k) {
+          s.classList.toggle('is-active', k === index);
+          s.setAttribute('aria-hidden', String(k !== index));
+        });
+        dots.forEach(function (d, k) {
+          d.setAttribute('aria-selected', String(k === index));
+          d.tabIndex = k === index ? 0 : -1;
+        });
+        countEl.textContent = pad(index + 1) + ' / ' + pad(slides.length);
+        captionEl.textContent = slides[index].getAttribute('data-caption');
+      }
+
+      function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+      function startAuto() {
+        if (reduceMotion || timer) return;
+        timer = setInterval(function () { showSlide(index + 1); }, 6000);
+      }
+
+      slideshow.querySelector('[data-prev]').addEventListener('click', function () { stopAuto(); showSlide(index - 1); });
+      slideshow.querySelector('[data-next]').addEventListener('click', function () { stopAuto(); showSlide(index + 1); });
+      dots.forEach(function (d, k) {
+        d.addEventListener('click', function () { stopAuto(); showSlide(k); });
+      });
+      slideshow.addEventListener('mouseenter', stopAuto);
+      slideshow.addEventListener('mouseleave', startAuto);
+      slideshow.addEventListener('focusin', stopAuto);
+      slideshow.addEventListener('focusout', startAuto);
+      showSlide(0);
+      startAuto();
+
+      /* ---------- Services: pre-select binding, then jump to the form ---------- */
+      var form = document.getElementById('order-form');
+
+      document.querySelectorAll('[data-prefill-binding]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var value = link.getAttribute('data-prefill-binding');
+          var radio = form.querySelector('input[name="binding"][value="' + value + '"]');
+          if (radio) { radio.checked = true; updateSummary(); }
+        });
+      });
+
+      /* ---------- PDF upload ---------- */
+      var dropzone = document.getElementById('dropzone');
+      var fileInput = document.getElementById('pdf-input');
+      var fileInfo = document.getElementById('file-info');
+      var fileName = document.getElementById('file-name');
+      var fileMeta = document.getElementById('file-meta');
+      var fileRemove = document.getElementById('file-remove');
+      var pdfError = document.getElementById('pdf-error');
+
+      function isPdf(file) {
+        return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      }
+
+      function formatSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function clearFile() {
+        fileInput.value = '';
+        fileInfo.classList.remove('is-visible');
+        fileName.textContent = '';
+        fileMeta.textContent = '';
+        setError(pdfError, '');
+        updateSummary();
+      }
+
+      function acceptFile(file) {
+        if (!file) return clearFile();
+        if (!isPdf(file)) {
+          clearFile();
+          setError(pdfError, 'Please choose a PDF file. Other file types are not supported.');
+          return;
+        }
+        setError(pdfError, '');
+        fileName.textContent = file.name;
+        fileMeta.textContent = formatSize(file.size) + ' \u00b7 PDF';
+        fileInfo.classList.add('is-visible');
+        updateSummary();
+      }
+
+      fileInput.addEventListener('change', function () {
+        acceptFile(fileInput.files && fileInput.files[0]);
+      });
+
+      fileRemove.addEventListener('click', clearFile);
+
+      ['dragenter', 'dragover'].forEach(function (evt) {
+        dropzone.addEventListener(evt, function (e) {
+          e.preventDefault();
+          dropzone.classList.add('is-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function (evt) {
+        dropzone.addEventListener(evt, function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('is-dragover');
+        });
+      });
+      dropzone.addEventListener('drop', function (e) {
+        var files = e.dataTransfer && e.dataTransfer.files;
+        if (!files || !files.length) return;
+        try {
+          var dt = new DataTransfer();
+          dt.items.add(files[0]);
+          fileInput.files = dt.files;
+        } catch (err) { /* older browsers: fall back to direct handling */ }
+        acceptFile(files[0]);
+      });
+
+      /* ---------- Live order summary ---------- */
+      function checked(name) {
+        var el = form.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : '';
+      }
+
+      function updateSummary() {
+        document.getElementById('sum-doc').textContent = fileInput.files && fileInput.files.length
+          ? fileInput.files[0].name
+          : 'No PDF selected';
+        document.getElementById('sum-print').textContent = checked('printType');
+        document.getElementById('sum-sides').textContent = checked('sides');
+        document.getElementById('sum-paper').textContent = checked('paper');
+        document.getElementById('sum-binding').textContent = checked('binding');
+        var copies = document.getElementById('copies').value;
+        document.getElementById('sum-copies').textContent = copies === '' ? '\u2014' : copies;
+      }
+
+      form.addEventListener('change', updateSummary);
+      form.addEventListener('input', updateSummary);
+
+      /* ---------- Validation & submission (frontend only) ---------- */
+      function setError(el, message) {
+        if (!el) return;
+        el.textContent = message;
+        el.classList.toggle('is-visible', Boolean(message));
+      }
+
+      function markInvalid(input, errorEl, message) {
+        input.classList.toggle('is-invalid', Boolean(message));
+        input.setAttribute('aria-invalid', String(Boolean(message)));
+        setError(errorEl, message);
+        return !message;
+      }
+
+      function validateName() {
+        var v = document.getElementById('name').value.trim();
+        return markInvalid(document.getElementById('name'), document.getElementById('name-error'),
+          v.length < 2 ? 'Please enter your name.' : '');
+      }
+
+      function validatePhone() {
+        var input = document.getElementById('phone');
+        var digits = input.value.replace(/\D/g, '');
+        var ok = digits.length >= 10 && digits.length <= 13;
+        return markInvalid(input, document.getElementById('phone-error'),
+          ok ? '' : 'Enter a valid 10-digit mobile number.');
+      }
+
+      function validateEmail() {
+        var input = document.getElementById('email');
+        var v = input.value.trim();
+        var ok = v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        return markInvalid(input, document.getElementById('email-error'),
+          ok ? '' : 'Enter a valid email address.');
+      }
+
+      function validateCopies() {
+        var input = document.getElementById('copies');
+        var n = parseInt(input.value, 10);
+        var ok = !isNaN(n) && n >= 1 && n <= 999;
+        return markInvalid(input, document.getElementById('copies-error'),
+          ok ? '' : 'Enter at least 1 copy.');
+      }
+
+      function validateFile() {
+        var hasFile = fileInput.files && fileInput.files.length > 0;
+        if (!hasFile) {
+          setError(pdfError, 'Please upload your PDF file before submitting.');
+          return false;
+        }
+        return true;
+      }
+
+      document.getElementById('name').addEventListener('blur', validateName);
+      document.getElementById('phone').addEventListener('blur', validatePhone);
+      document.getElementById('email').addEventListener('blur', validateEmail);
+      document.getElementById('copies').addEventListener('blur', validateCopies);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var results = [validateFile(), validateName(), validatePhone(), validateEmail(), validateCopies()];
+        var status = document.getElementById('form-status');
+
+        if (results.indexOf(false) !== -1) {
+          status.classList.remove('is-visible');
+          var firstInvalid = form.querySelector('.is-invalid, [aria-invalid="true"]') || (!fileInput.files.length ? fileInput : null);
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        var name = document.getElementById('name').value.trim();
+        status.textContent = 'Thank you, ' + name + '. Your print request is ready. This is a frontend preview, so nothing has been sent or charged.';
+        status.classList.add('is-visible');
+        status.focus();
+      });
+
+      /* ---------- Footer year ---------- */
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>
